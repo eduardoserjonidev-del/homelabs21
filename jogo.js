@@ -67,12 +67,19 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
       if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(30, slide), now + dur);
-      gain.gain.setValueAtTime(vol, now);
+      gain.gain.setValueAtTime(Math.min(0.28, vol * 2.6), now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
       osc.connect(gain).connect(a.destination);
       osc.start(now);
       osc.stop(now + dur);
     }
+    // s21_audio_unlock
+    ['pointerdown', 'keydown'].forEach((ev) => {
+      window.addEventListener(ev, () => {
+        const a = getCtx();
+        if (a && a.state === 'suspended') a.resume().catch(() => {});
+      }, { passive: true });
+    });
     return {
       isEnabled: () => enabled,
       toggle() {
