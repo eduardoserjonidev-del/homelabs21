@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto & Arquitetura — Homelab S21+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090814;
+      --bg-elev: #0f0d20;
+      --surface: #141229;
+      --surface-2: #1b1836;
+      --border: #28244d;
+      --border-hi: #413a7d;
+      --text: #f4f3ff;
+      --text-dim: #a6a1c8;
+      --text-faint: #6f6a94;
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.12);
+      --magenta: #ff3d81;
+      --magenta-dim: rgba(255, 61, 129, 0.13);
+      --mint: #39ff9c;
+      --mint-dim: rgba(57, 255, 156, 0.12);
+      --gold: #ffd166;
+      --xmas-red: #ff4d6d;
+      --xmas-green: #38e58c;
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --pixel: 'Silkscreen', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(0, 229, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 86% 16%, rgba(255, 61, 129, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(0, 229, 255, 0.06), transparent 44%),
+        linear-gradient(rgba(40, 36, 77, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(40, 36, 77, 0.2) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Barra de progresso de leitura */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+      transition: width 0.08s linear;
+    }
+
+    /* Neve sutil e faixa natalina quando Filtro de Natal está ativo */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    body.natal-mode #snow-canvas {
+      opacity: 1;
+    }
+
+    .xmas-strip {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 55;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--xmas-red) 0 12px,
+        transparent 12px 26px,
+        var(--gold) 26px 38px,
+        transparent 38px 52px,
+        var(--xmas-green) 52px 64px,
+        transparent 64px 78px,
+        var(--cyan) 78px 90px,
+        transparent 90px 104px
+      );
+      animation: xmas-twinkle 1.8s steps(2, end) infinite;
+    }
+
+    body.natal-mode .xmas-strip {
+      opacity: 0.92;
+    }
+
+    @keyframes xmas-twinkle {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.45); }
+    }
+
+    /* Barra flutuante superior (HUD) */
+    .hud-wrap {
+      position: sticky;
+      top: 0.8rem;
+      z-index: 45;
+      padding: 0 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .hud-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.58rem 0.85rem;
+      background: rgba(16, 14, 34, 0.84);
+      border: 1px solid var(--border-hi);
+      border-radius: 13px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(4, 3, 12, 0.68);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--bg);
+      background: var(--cyan);
+      text-decoration: none;
+      padding: 0.42rem 0.82rem;
+      border-radius: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+    }
+
+    .hud-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-links a {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      padding: 0.36rem 0.62rem;
+      border-radius: 7px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .hud-links a:hover {
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .natal-pill,
+    .status-pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.36rem 0.68rem;
+      border-radius: 7px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .natal-pill {
+      color: var(--gold);
+      cursor: pointer;
+      border-color: rgba(255, 209, 102, 0.45);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .natal-pill.off {
+      color: var(--text-faint);
+      border-color: var(--border);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-faint);
+    }
+
+    .status-pill.on {
+      border-color: rgba(57, 255, 156, 0.48);
+      color: var(--text);
+    }
+
+    .status-pill.on .status-dot {
+      background: var(--mint);
+      box-shadow: 0 0 9px var(--mint);
+      animation: pulse-live 2s ease-in-out infinite;
+    }
+
+    .status-pill.off .status-dot {
+      background: var(--magenta);
+    }
+
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.1rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    /* Animação de entrada na rolagem (Scroll Reveal) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Spotlight reativo ao mouse nos cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 229, 255, 0.11),
+        rgba(255, 61, 129, 0.05) 38%,
+        transparent 72%
+      );
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(1.75rem, 3.8vw, 2.85rem);
+      background: linear-gradient(145deg, rgba(20, 18, 41, 0.94), rgba(13, 11, 28, 0.88));
+      border: 1px solid var(--border-hi);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(3, 2, 10, 0.65);
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--cyan));
+      background-size: 200% 100%;
+      animation: gradient-flow 5s linear infinite;
+    }
+
+    @keyframes gradient-flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--pixel);
+      font-size: 0.7rem;
+      color: var(--magenta);
+      background: var(--magenta-dim);
+      border: 1px solid rgba(255, 61, 129, 0.42);
+      padding: 0.3rem 0.72rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 4.2vw, 3.05rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+      transition: text-shadow 0.2s ease;
+    }
+
+    /* Micro-glitch cromático limpo só no hover */
+    .hero h1:hover {
+      text-shadow: -1.5px 0 rgba(0, 229, 255, 0.75), 1.5px 0 rgba(255, 61, 129, 0.75);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), #8bf6ff 45%, var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 60ch;
+      color: var(--text-dim);
+      font-size: clamp(0.95rem, 1.35vw, 1.05rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .hero-chip {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+    }
+
+    .hero-chip strong {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Ilustração animada do S21+ no Hero */
+    .hero-visual {
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.1), transparent 68%);
+      border: 1px solid rgba(40, 36, 77, 0.75);
+      border-radius: 14px;
+    }
+
+    .phone-svg {
+      width: min(215px, 100%);
+      height: auto;
+      filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.18));
+    }
+
+    .orbit-ring {
+      transform-origin: 110px 110px;
+      animation: spin-slow 16s linear infinite;
+    }
+
+    .orbit-ring-rev {
+      transform-origin: 110px 110px;
+      animation: spin-slow 22s linear infinite reverse;
+    }
+
+    .scan-line {
+      animation: scan-move 3.2s ease-in-out infinite;
+    }
+
+    .led-blink-1 { animation: blink-step 1.3s steps(2, end) infinite; }
+    .led-blink-2 { animation: blink-step 1.9s steps(2, end) infinite; }
+    .led-blink-3 { animation: blink-step 2.4s steps(2, end) infinite; }
+
+    @keyframes spin-slow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes scan-move {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(82px); opacity: 0.25; }
+    }
+
+    @keyframes blink-step {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* Cabeçalho das seções */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 0.22rem;
+    }
+
+    .sec-title {
+      font-family: var(--display);
+      font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+    }
+
+    .sec-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .slide-counter {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.34rem 0.72rem;
+      border-radius: 7px;
+    }
+
+    /* Card base Cyberpunk Limpo */
+    .cyber-card {
+      background: rgba(20, 18, 41, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(1.25rem, 2.8vw, 2rem);
+      box-shadow: 0 16px 40px rgba(3, 2, 10, 0.55);
+      transition: border-color 0.25s ease;
+    }
+
+    .cyber-card:hover {
+      border-color: var(--border-hi);
+    }
+
+    /* Transições direcionais dos slides */
+    .slide-in-right {
+      animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ---------- SLIDE 1: Caminho de uma requisição ---------- */
+    .pipe-wrap {
+      position: relative;
+      height: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .pipe-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.65);
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .pipe-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 26px;
+      background: linear-gradient(90deg, transparent, #ffffff);
+      opacity: 0.7;
+    }
+
+    .req-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .req-node {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.22rem;
+      padding: 0.72rem 0.78rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .req-node:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .req-node.passed {
+      border-color: rgba(0, 229, 255, 0.35);
+      color: var(--text);
+    }
+
+    .req-node.active {
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.18), rgba(255, 61, 129, 0.12));
+      border-color: var(--cyan);
+      color: var(--text);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.2);
+    }
+
+    .req-node-num {
+      font-size: 0.68rem;
+      color: var(--magenta);
+      font-weight: 600;
+    }
+
+    .req-node-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .split-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .cyber-badge {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      margin-bottom: 0.55rem;
+    }
+
+    .cyber-badge.magenta {
+      color: var(--magenta);
+      background: var(--magenta-dim);
+      border-color: rgba(255, 61, 129, 0.42);
+    }
+
+    .info-panel h3 {
+      font-family: var(--display);
+      font-size: 1.28rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .info-panel p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    /* Terminal com cursor piscando e typewriter */
+    .cyber-terminal {
+      background: #070610;
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Linhas scanline discretas no terminal */
+    .cyber-terminal::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015) 0 1px,
+        transparent 1px 3px
+      );
+    }
+
+    .term-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-faint);
+      font-size: 0.72rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .term-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .term-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .term-dots i:nth-child(1) { background: var(--magenta); }
+    .term-dots i:nth-child(2) { background: var(--gold); }
+    .term-dots i:nth-child(3) { background: var(--mint); }
+
+    .cyber-terminal pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #d2eeff;
+      line-height: 1.58;
+      min-height: 108px;
+    }
+
+    .cyber-terminal pre::after {
+      content: '▋';
+      color: var(--cyan);
+      margin-left: 2px;
+      animation: caret-blink 0.9s steps(2, end) infinite;
+    }
+
+    @keyframes caret-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Controles dos slides */
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    .slide-btns {
+      display: inline-flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-cyber {
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      padding: 0.48rem 0.92rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cyber:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-cyber.primary {
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.18), rgba(255, 61, 129, 0.18));
+      border-color: var(--cyan);
+    }
+
+    .btn-cyber.sim-active {
+      border-color: var(--magenta);
+      color: var(--magenta);
+      background: var(--magenta-dim);
+      box-shadow: 0 0 16px rgba(255, 61, 129, 0.25);
+    }
+
+    .dots-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .dot-ind {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      border: none;
+      background: var(--border-hi);
+      cursor: pointer;
+      transition: width 0.24s ease, background 0.24s ease;
+    }
+
+    .dot-ind.active {
+      width: 26px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    }
+
+    /* ---------- SLIDE 2: Como começou (Capítulos + Ilustração animada) ---------- */
+    .story-progress {
+      height: 4px;
+      width: 100%;
+      background: var(--bg-elev);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .story-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--magenta), var(--cyan));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      min-height: 185px;
+    }
+
+    .story-visual-box {
+      height: 168px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-chapter-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--pixel);
+      font-size: 0.72rem;
+      color: var(--magenta);
+      background: var(--magenta-dim);
+      border: 1px solid rgba(255, 61, 129, 0.4);
+      padding: 0.2rem 0.48rem;
+      border-radius: 5px;
+    }
+
+    .story-art {
+      display: none;
+      width: 96px;
+      height: 96px;
+    }
+
+    .story-art.active {
+      display: block;
+      animation: float-art 3.2s ease-in-out infinite;
+    }
+
+    @keyframes float-art {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .story-content h3 {
+      font-family: var(--display);
+      font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .story-content p {
+      color: var(--text-dim);
+      font-size: 0.97rem;
+      max-width: 64ch;
+      margin-bottom: 0.9rem;
+    }
+
+    .story-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .story-tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 0.22rem 0.56rem;
+      border-radius: 5px;
+    }
+
+    /* ---------- SLIDE 3: Fluxo de Deploy ---------- */
+    .deploy-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.3rem;
+    }
+
+    /* ---------- SLIDE 4: Raio-X dos serviços (runit) ---------- */
+    .svc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .svc-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      color: var(--text-dim);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.82rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .svc-tab:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+
+    .svc-tab.active {
+      color: var(--text);
+      border-color: var(--mint);
+      background: rgba(57, 255, 156, 0.11);
+      box-shadow: 0 0 18px rgba(57, 255, 156, 0.16);
+    }
+
+    .svc-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 7px var(--mint);
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .svc-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .svc-meta-box {
+      background: rgba(9, 8, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.68rem 0.82rem;
+      font-family: var(--mono);
+    }
+
+    .svc-meta-box span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      margin-bottom: 0.18rem;
+    }
+
+    .svc-meta-box strong {
+      font-size: 0.84rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Monitor de pulso (osciloscópio) */
+    .scope-box {
+      background: #070610;
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .scope-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .scope-status {
+      color: var(--mint);
+      background: var(--mint-dim);
+      border: 1px solid rgba(57, 255, 156, 0.35);
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    .scope-svg {
+      width: 100%;
+      height: 82px;
+      background:
+        linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(40, 36, 77, 0.8);
+    }
+
+    .wave-line {
+      fill: none;
+      stroke: var(--mint);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      filter: drop-shadow(0 0 6px rgba(57, 255, 156, 0.7));
+      animation: ecg-flow 2.6s linear infinite;
+    }
+
+    @keyframes ecg-flow {
+      0% { stroke-dashoffset: 260; }
+      100% { stroke-dashoffset: -260; }
+    }
+
+    .scope-cmd {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #c8e6ff;
+      background: rgba(20, 18, 41, 0.8);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.68rem;
+      border-radius: 7px;
+      word-break: break-all;
+    }
+
+    /* ---------- Bento Grid: Telemetria LED + Roadmap ---------- */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 1.25rem;
+    }
+
+    .bento-item {
+      background: rgba(20, 18, 41, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .bento-item h3 {
+      font-family: var(--display);
+      font-size: 1.22rem;
+    }
+
+    .bento-desc {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Medidores LED segmentados */
+    .led-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .led-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .led-meter-head strong {
+      color: var(--text);
+    }
+
+    .led-bar {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 4px;
+    }
+
+    .led-seg {
+      height: 12px;
+      border-radius: 3px;
+      background: rgba(40, 36, 77, 0.65);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .led-seg.on-low {
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.55);
+    }
+
+    .led-seg.on-mid {
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(255, 209, 102, 0.55);
+    }
+
+    .led-seg.on-high {
+      background: var(--magenta);
+      box-shadow: 0 0 8px rgba(255, 61, 129, 0.6);
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      color: var(--text-dim);
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.38rem;
+      border-bottom: 1px dashed rgba(40, 36, 77, 0.85);
+    }
+
+    .spec-list strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Roadmap com abas animadas */
+    .rm-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .rm-tab {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.72rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rm-tab.active {
+      color: var(--bg);
+      background: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .rm-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .rm-card {
+      padding: 0.8rem 0.95rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 9px;
+      animation: slideInRight 0.28s ease;
+    }
+
+    .rm-card.progress {
+      border-left-color: var(--gold);
+    }
+
+    .rm-card.next {
+      border-left-color: var(--magenta);
+    }
+
+    .rm-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .rm-card span {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .bento-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 0.95rem;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--cyan);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bento-cta:hover {
+      background: rgba(0, 229, 255, 0.16);
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
+    }
+
+    .bento-cta.magenta {
+      border-color: var(--magenta);
+    }
+
+    .bento-cta.magenta:hover {
+      background: rgba(255, 61, 129, 0.16);
+      box-shadow: 0 0 18px rgba(255, 61, 129, 0.22);
+    }
+
+    /* Responsividade */
+    @media (max-width: 920px) {
+      .hero,
+      .split-stage,
+      .svc-grid,
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .req-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .deploy-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .story-layout {
+        grid-template-columns: 1fr;
+      }
+      .story-visual-box {
+        height: 132px;
+      }
+      .hud-links {
+        display: none;
+      }
+      .cta-row,
+      .svc-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Acessibilidade: respeita preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="natal-mode">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="xmas-strip" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="hud-wrap">
+    <nav class="hud-bar" aria-label="Navegação do projeto">
+      <a href="index.html" class="back-btn">← Início</a>
+
+      <div class="hud-links">
+        <a href="#fluxo">Fluxo</a>
+        <a href="#historia">Como começou</a>
+        <a href="#deploy">Deploy</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#telemetria">Telemetria</a>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" class="natal-pill" id="natal-toggle" aria-pressed="true">
+          <span id="natal-label">natal: on</span>
+        </button>
+        <div class="status-pill" id="status-pill">
+          <i class="status-dot"></i>
+          <span id="status-text">S21+...</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- HERO -->
+    <header class="hero spotlight-card reveal">
+      <div>
+        <span class="hero-tag">CYBERPUNK CLEAN • TOUR INTERATIVO</span>
+        <h1>Um <span>Galaxy S21+</span> rodando como servidor Linux real 24/7.</h1>
+        <p>
+          Sem nuvem alugada e sem painel pronto: cada acesso passa direto por um smartphone
+          com Android 15 e Termux, protegido por HTTPS, monitorado ao vivo e integrado a um bot com IA e SQLite.
+        </p>
+        <div class="hero-chips">
+          <span class="hero-chip"><strong>Host:</strong> S21+ 5G</span>
+          <span class="hero-chip"><strong>Proxy:</strong> NGINX + TLS</span>
+          <span class="hero-chip"><strong>Stack:</strong> Node • Python • SQLite</span>
+          <span class="hero-chip"><strong>Dev:</strong> Fedora → GitHub</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="phone-svg" viewBox="0 0 220 220" fill="none">
+          <circle class="orbit-ring" cx="110" cy="110" r="96" stroke="#00e5ff" stroke-opacity="0.28" stroke-dasharray="10 10" stroke-width="1.5"/>
+          <circle class="orbit-ring-rev" cx="110" cy="110" r="82" stroke="#ff3d81" stroke-opacity="0.28" stroke-dasharray="4 12" stroke-width="1.5"/>
+          <rect x="66" y="28" width="88" height="164" rx="14" fill="#0f0d20" stroke="#00e5ff" stroke-width="2"/>
+          <rect x="74" y="40" width="72" height="136" rx="7" fill="#070610" stroke="#28244d" stroke-width="1.5"/>
+          <circle cx="110" cy="34" r="2.5" fill="#413a7d"/>
+          <rect class="scan-line" x="76" y="46" width="68" height="10" fill="url(#scanGrad)"/>
+          <rect x="82" y="54" width="38" height="6" rx="2" fill="#00e5ff" fill-opacity="0.8"/>
+          <rect x="82" y="68" width="56" height="4" rx="2" fill="#28244d"/>
+          <rect x="82" y="77" width="46" height="4" rx="2" fill="#28244d"/>
+          <rect x="82" y="92" width="56" height="24" rx="4" fill="#141229" stroke="#ff3d81" stroke-opacity="0.55"/>
+          <circle class="led-blink-1" cx="92" cy="104" r="3" fill="#39ff9c"/>
+          <circle class="led-blink-2" cx="104" cy="104" r="3" fill="#00e5ff"/>
+          <circle class="led-blink-3" cx="116" cy="104" r="3" fill="#ff3d81"/>
+          <rect x="82" y="126" width="56" height="4" rx="2" fill="#00e5ff" fill-opacity="0.45"/>
+          <rect x="82" y="136" width="42" height="4" rx="2" fill="#39ff9c" fill-opacity="0.55"/>
+          <rect x="82" y="146" width="50" height="4" rx="2" fill="#ff3d81" fill-opacity="0.45"/>
+          <defs>
+            <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </header>
+
+    <!-- SLIDE 1: Caminho de uma requisição -->
+    <section id="fluxo" class="reveal" aria-labelledby="fluxo-title">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Slide 01 • Arquitetura ao vivo</span>
+          <h2 class="sec-title" id="fluxo-title">Caminho de uma requisição</h2>
+        </div>
+        <div class="sec-actions">
+          <button type="button" class="btn-cyber primary" id="req-sim-btn">▶ Simular pacote</button>
+          <span class="slide-counter" id="req-counter">Etapa 01 / 05</span>
+        </div>
+      </div>
+
+      <div class="cyber-card spotlight-card" id="req-carousel" tabindex="0">
+        <div class="pipe-wrap" aria-hidden="true">
+          <div class="pipe-fill" id="req-pipe-fill"></div>
+        </div>
+
+        <div class="req-track" role="tablist" aria-label="Etapas da requisição">
+          <button type="button" class="req-node active" data-step="0" role="tab" aria-selected="true">
+            <span class="req-node-num">01</span>
+            <span class="req-node-name">Navegador</span>
+          </button>
+          <button type="button" class="req-node" data-step="1" role="tab" aria-selected="false">
+            <span class="req-node-num">02</span>
+            <span class="req-node-name">DuckDNS</span>
+          </button>
+          <button type="button" class="req-node" data-step="2" role="tab" aria-selected="false">
+            <span class="req-node-num">03</span>
+            <span class="req-node-name">NGINX</span>
+          </button>
+          <button type="button" class="req-node" data-step="3" role="tab" aria-selected="false">
+            <span class="req-node-num">04</span>
+            <span class="req-node-name">Node / Python</span>
+          </button>
+          <button type="button" class="req-node" data-step="4" role="tab" aria-selected="false">
+            <span class="req-node-num">05</span>
+            <span class="req-node-name">SQLite & IA</span>
+          </button>
+        </div>
+
+        <div class="split-stage">
+          <div class="info-panel">
+            <div id="req-stage-body">
+              <span class="cyber-badge" id="req-badge">CAMADA 01 • CLIENTE</span>
+              <h3 id="req-title">Você abre homelabs21.duckdns.org</h3>
+              <p id="req-desc"></p>
+            </div>
+            <div class="slide-controls">
+              <div class="slide-btns">
+                <button type="button" class="btn-cyber" id="req-prev">← Anterior</button>
+                <button type="button" class="btn-cyber primary" id="req-next">Próximo →</button>
+              </div>
+              <div class="dots-row" id="req-dots"></div>
+            </div>
+          </div>
+
+          <div class="cyber-terminal" aria-label="Inspeção técnica da etapa">
+            <div class="term-top">
+              <span class="term-dots"><i></i><i></i><i></i></span>
+              <span id="req-term-label">GET /projeto.html</span>
+            </div>
+            <pre id="req-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Como começou -->
+    <section id="historia" class="reveal" aria-labelledby="historia-title">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Slide 02 • Diário de bordo</span>
+          <h2 class="sec-title" id="historia-title">Como começou</h2>
+        </div>
+        <span class="slide-counter" id="story-counter">Capítulo 01 / 05</span>
+      </div>
+
+      <div class="cyber-card spotlight-card" id="story-carousel" tabindex="0">
+        <div class="story-progress">
+          <div class="story-progress-fill" id="story-fill"></div>
+        </div>
+
+        <div class="story-layout" id="story-body">
+          <div class="story-visual-box" aria-hidden="true">
+            <span class="story-chapter-pill" id="story-num">01</span>
+
+            <!-- Arte Cap 1: Smartphone virando servidor -->
+            <svg class="story-art active" data-ch="0" viewBox="0 0 64 64" fill="none">
+              <rect x="18" y="6" width="28" height="52" rx="5" stroke="#00e5ff" stroke-width="2.5" fill="#141229"/>
+              <rect x="23" y="13" width="18" height="34" rx="2" fill="#070610"/>
+              <circle cx="32" cy="52" r="2" fill="#ff3d81"/>
+              <path d="M27 28l4 4 6-8" stroke="#39ff9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Arte Cap 2: Termux & runit -->
+            <svg class="story-art" data-ch="1" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="12" width="48" height="40" rx="6" stroke="#ff3d81" stroke-width="2.5" fill="#070610"/>
+              <path d="M18 27l7 5-7 5" stroke="#39ff9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="29" y1="37" x2="42" y2="37" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Arte Cap 3: HTTPS / Globo / Escudo -->
+            <svg class="story-art" data-ch="2" viewBox="0 0 64 64" fill="none">
+              <path d="M32 8l20 8v14c0 13-8.5 22-20 26C20.5 52 12 43 12 30V16l20-8z" stroke="#00e5ff" stroke-width="2.5" fill="#141229"/>
+              <rect x="25" y="29" width="14" height="11" rx="2" stroke="#39ff9c" stroke-width="2.2"/>
+              <path d="M28 29v-4a4 4 0 0 1 8 0v4" stroke="#39ff9c" stroke-width="2.2"/>
+            </svg>
+
+            <!-- Arte Cap 4: Telemetria / Gráfico -->
+            <svg class="story-art" data-ch="3" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="10" width="48" height="44" rx="6" stroke="#00e5ff" stroke-width="2.2" fill="#070610"/>
+              <polyline points="14,38 24,38 29,22 35,44 41,29 50,29" stroke="#ff3d81" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Arte Cap 5: IA + SQLite + Git -->
+            <svg class="story-art" data-ch="4" viewBox="0 0 64 64" fill="none">
+              <ellipse cx="32" cy="18" rx="18" ry="7" stroke="#00e5ff" stroke-width="2.4" fill="#141229"/>
+              <path d="M14 18v14c0 3.8 8 7 18 7s18-3.2 18-7V18" stroke="#00e5ff" stroke-width="2.4"/>
+              <path d="M14 32v14c0 3.8 8 7 18 7s18-3.2 18-7V32" stroke="#ff3d81" stroke-width="2.4"/>
+              <circle cx="48" cy="16" r="5" fill="#39ff9c"/>
+            </svg>
+          </div>
+
+          <div class="story-content">
+            <h3 id="story-title">Um smartphone potente parado virou laboratório</h3>
+            <p id="story-text"></p>
+            <div class="story-tags" id="story-tags"></div>
+          </div>
+        </div>
+
+        <div class="slide-controls">
+          <div class="slide-btns">
+            <button type="button" class="btn-cyber" id="story-prev">← Capítulo anterior</button>
+            <button type="button" class="btn-cyber primary" id="story-next">Próximo capítulo →</button>
+          </div>
+          <div class="dots-row" id="story-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Fluxo de Deploy (Do código ao celular) -->
+    <section id="deploy" class="reveal" aria-labelledby="deploy-title">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Slide 03 • Engenharia no dia a dia</span>
+          <h2 class="sec-title" id="deploy-title">Fluxo de Deploy: do Fedora ao S21+</h2>
+        </div>
+        <span class="slide-counter" id="deploy-counter">Passo 01 / 04</span>
+      </div>
+
+      <div class="cyber-card spotlight-card" id="deploy-carousel" tabindex="0">
+        <div class="pipe-wrap" aria-hidden="true">
+          <div class="pipe-fill" id="deploy-pipe-fill"></div>
+        </div>
+
+        <div class="deploy-track" role="tablist" aria-label="Etapas de deploy">
+          <button type="button" class="req-node active deploy-node" data-step="0" role="tab" aria-selected="true">
+            <span class="req-node-num">01</span>
+            <span class="req-node-name">VS Code (Fedora)</span>
+          </button>
+          <button type="button" class="req-node deploy-node" data-step="1" role="tab" aria-selected="false">
+            <span class="req-node-num">02</span>
+            <span class="req-node-name">Git & GitHub</span>
+          </button>
+          <button type="button" class="req-node deploy-node" data-step="2" role="tab" aria-selected="false">
+            <span class="req-node-num">03</span>
+            <span class="req-node-name">SCP + Permissões</span>
+          </button>
+          <button type="button" class="req-node deploy-node" data-step="3" role="tab" aria-selected="false">
+            <span class="req-node-num">04</span>
+            <span class="req-node-name">Produção no S21+</span>
+          </button>
+        </div>
+
+        <div class="split-stage">
+          <div class="info-panel">
+            <div id="deploy-stage">
+              <span class="cyber-badge magenta" id="deploy-badge">WORKSTATION</span>
+              <h3 id="deploy-title-card">Edição local no Fedora Linux</h3>
+              <p id="deploy-desc"></p>
+            </div>
+            <div class="slide-controls">
+              <div class="slide-btns">
+                <button type="button" class="btn-cyber" id="deploy-prev">← Anterior</button>
+                <button type="button" class="btn-cyber primary" id="deploy-next">Próximo →</button>
+              </div>
+              <div class="dots-row" id="deploy-dots"></div>
+            </div>
+          </div>
+
+          <div class="cyber-terminal" aria-label="Comando real da etapa">
+            <div class="term-top">
+              <span class="term-dots"><i></i><i></i><i></i></span>
+              <span id="deploy-term-label">fedora:~/Projetos/s21-homelab</span>
+            </div>
+            <pre id="deploy-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Raio-X dos serviços (runit) -->
+    <section id="servicos" class="reveal" aria-labelledby="svc-heading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Slide 04 • Processos supervisionados 24/7</span>
+          <h2 class="sec-title" id="svc-heading">Raio-X dos Serviços no Termux</h2>
+        </div>
+        <span class="slide-counter" id="svc-counter">Serviço 01 / 05</span>
+      </div>
+
+      <div class="cyber-card spotlight-card" id="svc-carousel" tabindex="0">
+        <div class="svc-tabs" role="tablist" aria-label="Serviços runit">
+          <button type="button" class="svc-tab active" data-svc="0" role="tab" aria-selected="true"><i class="svc-led"></i>nginx</button>
+          <button type="button" class="svc-tab" data-svc="1" role="tab" aria-selected="false"><i class="svc-led"></i>bot-site</button>
+          <button type="button" class="svc-tab" data-svc="2" role="tab" aria-selected="false"><i class="svc-led"></i>s21monitor</button>
+          <button type="button" class="svc-tab" data-svc="3" role="tab" aria-selected="false"><i class="svc-led"></i>crond</button>
+          <button type="button" class="svc-tab" data-svc="4" role="tab" aria-selected="false"><i class="svc-led"></i>sshd</button>
+        </div>
+
+        <div class="svc-grid">
+          <div class="info-panel">
+            <div id="svc-stage">
+              <span class="cyber-badge" id="svc-name">SERVIÇO • NGINX</span>
+              <h3 id="svc-role">Porta de entrada HTTPS e Proxy Reverso</h3>
+              <p id="svc-impact"></p>
+              <div class="svc-meta">
+                <div class="svc-meta-box">
+                  <span>Porta / Bind</span>
+                  <strong id="svc-port">443 / 80</strong>
+                </div>
+                <div class="svc-meta-box">
+                  <span>Supervisão</span>
+                  <strong id="svc-health">runit ativo (auto-restart)</strong>
+                </div>
+              </div>
+            </div>
+            <div class="slide-controls">
+              <div class="slide-btns">
+                <button type="button" class="btn-cyber" id="svc-prev">← Anterior</button>
+                <button type="button" class="btn-cyber primary" id="svc-next">Próximo →</button>
+              </div>
+              <div class="dots-row" id="svc-dots"></div>
+            </div>
+          </div>
+
+          <div class="scope-box">
+            <div class="scope-head">
+              <span>HEARTBEAT MONITOR</span>
+              <span class="scope-status" id="scope-status">RUN • ONLINE</span>
+            </div>
+            <svg class="scope-svg" viewBox="0 0 260 80" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                id="svc-wave-path"
+                class="wave-line"
+                d="M0 44 L45 44 L58 44 L66 16 L76 66 L86 30 L94 44 L145 44 L158 44 L166 14 L176 68 L186 28 L194 44 L260 44"
+              />
+            </svg>
+            <div class="scope-cmd" id="svc-cmd">$ sv status $PREFIX/var/service/nginx</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO GRID: Telemetria LED ao vivo + Roadmap interativo -->
+    <section id="telemetria" class="bento-grid reveal" aria-label="Telemetria e Roadmap">
+      <article class="bento-item spotlight-card">
+        <div>
+          <span class="sec-kicker">Telemetria ao vivo (/api/status)</span>
+          <h3>Painel LED do S21+</h3>
+          <p class="bento-desc">Leitura direta do smartphone rodando este site agora.</p>
+        </div>
+
+        <div>
+          <div class="led-meter">
+            <div class="led-meter-head">
+              <span>Uso de RAM</span>
+              <strong id="val-ram">--%</strong>
+            </div>
+            <div class="led-bar" id="led-ram" aria-hidden="true"></div>
+          </div>
+
+          <div class="led-meter">
+            <div class="led-meter-head">
+              <span>Armazenamento</span>
+              <strong id="val-disk">--%</strong>
+            </div>
+            <div class="led-bar" id="led-disk" aria-hidden="true"></div>
+          </div>
+
+          <ul class="spec-list">
+            <li><span>Uptime contínuo</span><strong id="val-uptime">consultando...</strong></li>
+            <li><span>Latência desta página</span><strong id="val-latency">-- ms</strong></li>
+            <li><span>Dispositivo</span><strong>Galaxy S21+ 5G (Android 15)</strong></li>
+            <li><span>Repositório</span><strong>github.com/eduardoserjonidev-del/homelabs21</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="bento-item spotlight-card">
+        <div>
+          <span class="sec-kicker">Evolução contínua</span>
+          <h3>Roadmap do Homelab</h3>
+          <p class="bento-desc">Filtre o que já foi entregue, o que está em bancada e o que vem por aí.</p>
+        </div>
+
+        <div>
+          <div class="rm-tabs" role="tablist" aria-label="Fases do roadmap">
+            <button type="button" class="rm-tab active" data-rm="done" role="tab" aria-selected="true">Concluído</button>
+            <button type="button" class="rm-tab" data-rm="doing" role="tab" aria-selected="false">Em andamento</button>
+            <button type="button" class="rm-tab" data-rm="next" role="tab" aria-selected="false">Próximos passos</button>
+          </div>
+          <ul class="rm-list" id="rm-list"></ul>
+        </div>
+
+        <div class="cta-row">
+          <a href="diario.html" class="bento-cta">Abrir Diário & Bot →</a>
+          <a href="jogo.html" class="bento-cta magenta">Espiar página do Jogo →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="projeto.js"></script>
+</body>
+</html>
