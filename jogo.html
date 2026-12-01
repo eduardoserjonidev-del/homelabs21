@@ -1,72 +1,39 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Página em desenvolvimento — S21 Home Server</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S21+ Arcade — Homelab S21+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --neon: #39ff9c;
-      --cyan: #67e8c2;
-      --text: #effff9;
-      --font-pixel: 'Press Start 2P', "Courier New", monospace;
-      --font-mono: 'VT323', "Courier New", monospace;
-
-      /* Paleta Hexadecimal Universal (Compatível com todos os navegadores) */
-      --night-0: #060913;
-      --night-1: #0b1120;
-      --night-2: #121c32;
-      --floor-a: #0a0e1a;
-      --floor-b: #101726;
-
-      /* Paleta do Rack */
-      --pix-outline: #04060c;
-      --pix-frame: #1b2230;
-      --pix-frame-hi: #303a4d;
-      --pix-panel: #252e40;
-      --pix-seam: #141923;
-      --pix-vent: #080b11;
-      --pix-bay: #171d29;
-      --pix-bay-hi: #384359;
-      --pix-lcd: #0f3d3e;
-      --pix-lcd-text: #4deeea;
-
-      /* LEDs */
-      --led-green: #22e568;
-      --led-amber: #f5a623;
-      --led-blue: #2b95ff;
-      --led-red: #f23a3a;
-      --led-off: #121621;
-
-      --glow-green: rgba(34, 229, 104, 0.18);
-      --glow-blue: rgba(43, 149, 255, 0.14);
-
-      /* Paleta do Técnico de TI */
-      --tech-outline: #070910;
-      --tech-cap: #1d4ed8;
-      --tech-hair: #382618;
-      --tech-skin: #c88a65;
-      --tech-skin-shade: #9e6545;
-      --tech-shirt: #2b6cb0;
-      --tech-shirt-shade: #1e4e8c;
-      --tech-lanyard: #ecc94b;
-      --tech-badge: #e2e8f0;
-      --tech-pants: #232a38;
-      --tech-pants-shade: #181d27;
-      --tech-shoes: #0d1017;
-      --tech-box: #b83227;
-      --tech-metal: #bcc6d4;
-      --tech-spark: #dbf8ff;
-
-      --tech-cycle: 16s;
-      --px: 6px;
+      --bg: #090814;
+      --bg-elev: #0f0d20;
+      --surface: #141229;
+      --surface-2: #1c1838;
+      --border: #28244d;
+      --border-hi: #433c80;
+      --text: #f4f3ff;
+      --text-dim: #a6a1c8;
+      --text-faint: #6f6a94;
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.13);
+      --magenta: #ff3d81;
+      --magenta-dim: rgba(255, 61, 129, 0.14);
+      --mint: #39ff9c;
+      --mint-dim: rgba(57, 255, 156, 0.13);
+      --gold: #ffd166;
+      --xmas-red: #ff4d6d;
+      --xmas-green: #38e58c;
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --pixel: 'Silkscreen', monospace;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -74,717 +41,850 @@
 
     body {
       min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background-color: #04090f;
-      background-image:
-        linear-gradient(rgba(57, 255, 156, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(57, 255, 156, 0.025) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background-color: var(--bg);
       color: var(--text);
-      font-family: "Courier New", Courier, monospace;
-      -webkit-text-size-adjust: 100%;
+      font-family: var(--sans);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(255, 61, 129, 0.12), transparent 38%),
+        linear-gradient(rgba(40, 36, 77, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(40, 36, 77, 0.18) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
-    .page {
-      width: 100%;
-      max-width: 880px;
-      overflow: hidden;
-      border: 1px solid rgba(57, 255, 156, 0.3);
-      background: #07100f;
-      box-shadow: 0 0 45px rgba(57, 255, 156, 0.07), 6px 6px 0 #020504;
+    /* Faixa natalina sincronizada */
+    .xmas-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--xmas-red) 0 12px,
+        transparent 12px 26px,
+        var(--gold) 26px 38px,
+        transparent 38px 52px,
+        var(--xmas-green) 52px 64px,
+        transparent 64px 78px,
+        var(--cyan) 78px 90px,
+        transparent 90px 104px
+      );
     }
 
-    .topbar {
-      min-height: 42px;
+    body.natal-mode .xmas-strip {
+      opacity: 0.92;
+    }
+
+    /* HUD Superior */
+    .hud-wrap {
+      position: sticky;
+      top: 0.7rem;
+      z-index: 50;
+      padding: 0 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .hud-bar {
+      max-width: 1220px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 16px;
-      border-bottom: 1px solid rgba(57, 255, 156, 0.18);
-      background: #091713;
-      color: var(--cyan);
-      font-size: 0.72rem;
-      letter-spacing: 1px;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.58rem 0.9rem;
+      background: rgba(16, 14, 34, 0.88);
+      border: 1px solid var(--border-hi);
+      border-radius: 13px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(4, 3, 12, 0.68);
     }
 
-    .online {
+    .hud-left,
+    .hud-right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--bg);
+      background: var(--cyan);
+      text-decoration: none;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.48);
+    }
+
+    .hud-title {
+      font-family: var(--pixel);
+      font-size: 0.88rem;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    .hud-pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 0.36rem 0.7rem;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hud-pill:hover {
+      border-color: var(--cyan);
+    }
+
+    .hud-pill.off {
+      color: var(--text-faint);
+    }
+
+    .hud-pill.user-active {
+      border-color: rgba(57, 255, 156, 0.55);
+      color: var(--mint);
+    }
+
+    /* Layout principal */
+    .arcade-shell {
+      max-width: 1220px;
+      margin: 1.4rem auto 3.5rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(20, 18, 41, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      box-shadow: 0 16px 40px rgba(3, 2, 10, 0.58);
+    }
+
+    /* Seletor dos 3 jogos */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .game-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      padding: 0.72rem 0.85rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text-dim);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .game-tab:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+
+    .game-tab.active {
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.16), rgba(255, 61, 129, 0.12));
+      border-color: var(--cyan);
+      color: var(--text);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.16);
+    }
+
+    .game-tab-tag {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--magenta);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .game-tab-name {
+      font-family: var(--display);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    /* Barra de telemetria da partida */
+    .match-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .match-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .stat-item span {
+      color: var(--text-faint);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .stat-item strong {
+      color: var(--cyan);
+      font-size: 0.96rem;
+    }
+
+    .stat-item strong.gold {
+      color: var(--gold);
+    }
+
+    .stat-item strong.mint {
+      color: var(--mint);
+    }
+
+    .match-actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .btn-sm {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      padding: 0.4rem 0.72rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Palco do Canvas */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #06050e;
+      border: 2px solid var(--border-hi);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: inset 0 0 36px rgba(0, 229, 255, 0.08);
+      touch-action: none;
+      user-select: none;
+    }
+
+    #arcade-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.8rem;
+      padding: 1.5rem;
+      background: rgba(9, 8, 20, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 5;
+    }
+
+    .stage-overlay.hidden {
+      display: none;
+    }
+
+    .ov-kicker {
+      font-family: var(--pixel);
+      font-size: 0.72rem;
+      color: var(--magenta);
+      background: var(--magenta-dim);
+      border: 1px solid rgba(255, 61, 129, 0.45);
+      padding: 0.26rem 0.65rem;
+      border-radius: 5px;
+    }
+
+    .ov-title {
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 700;
+    }
+
+    .ov-desc {
+      max-width: 46ch;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .ov-score-msg {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--mint);
+    }
+
+    .btn-play {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--bg);
+      background: linear-gradient(90deg, var(--cyan), #6ef3ff);
+      border: none;
+      padding: 0.65rem 1.45rem;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-play:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.55);
+    }
+
+    .controls-hint {
+      margin-top: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Controles táteis para celular */
+    .touch-controls {
+      margin-top: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      user-select: none;
+    }
+
+    .pad-cluster {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .pad-dpad {
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 46px);
+    }
+
+    .pad-lr {
+      grid-template-columns: repeat(2, 64px);
+    }
+
+    .touch-btn {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-hi);
+      border-radius: 10px;
+      min-height: 46px;
+      min-width: 52px;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: grid;
+      place-items: center;
+    }
+
+    .touch-btn:active,
+    .touch-btn.pressed {
+      background: rgba(0, 229, 255, 0.22);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .touch-btn.fire {
+      min-width: 112px;
+      min-height: 54px;
+      background: var(--magenta-dim);
+      border-color: var(--magenta);
+      color: var(--text);
+    }
+
+    .touch-btn.fire:active,
+    .touch-btn.fire.pressed {
+      background: rgba(255, 61, 129, 0.36);
+    }
+
+    .pad-spacer {
+      visibility: hidden;
+    }
+
+    /* Coluna lateral: Conta Unificada + Ranking */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-title {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-sub {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+      margin-bottom: 0.9rem;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .auth-tab {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.45rem;
+      background: var(--bg-elev);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      color: var(--bg);
+      background: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      margin-bottom: 0.28rem;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.56rem 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--text);
+      background: #080713;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
+    }
+
+    .auth-msg {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      min-height: 1.1rem;
+      color: var(--gold);
+    }
+
+    .auth-msg.err {
+      color: var(--magenta);
+    }
+
+    .auth-msg.ok {
+      color: var(--mint);
+    }
+
+    .btn-submit {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.62rem;
+      border-radius: 8px;
+      border: 1px solid var(--cyan);
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.2), rgba(255, 61, 129, 0.2));
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      border-color: var(--mint);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
+    }
+
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0.9rem;
+      background: var(--bg-elev);
+      border: 1px solid rgba(57, 255, 156, 0.42);
+      border-radius: 11px;
+    }
+
+    .profile-box.hidden,
+    .auth-guest.hidden {
+      display: none;
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .profile-nick {
+      font-family: var(--pixel);
+      font-size: 0.92rem;
+      color: var(--mint);
+    }
+
+    .profile-note {
+      font-size: 0.81rem;
+      color: var(--text-dim);
+      line-height: 1.48;
+    }
+
+    /* Ranking Global */
+    .rank-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .rank-tabs {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .rank-tab {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.34rem 0.62rem;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      cursor: pointer;
+    }
+
+    .rank-tab.active {
+      border-color: var(--magenta);
+      color: var(--text);
+      background: var(--magenta-dim);
+    }
+
+    .rank-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 0.65rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .rank-row.me {
+      border-color: var(--mint);
+      background: rgba(57, 255, 156, 0.09);
+    }
+
+    .rank-pos {
+      color: var(--text-faint);
+      font-weight: 600;
+    }
+
+    .rank-row:nth-child(1) .rank-pos { color: var(--gold); }
+    .rank-row:nth-child(2) .rank-pos { color: var(--cyan); }
+    .rank-row:nth-child(3) .rank-pos { color: var(--magenta); }
+
+    .rank-nick {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      flex-shrink: 0;
-      background: var(--neon);
-      box-shadow: 0 0 4px var(--neon), 0 0 10px rgba(57, 255, 156, 0.8);
-      animation: status-blink 1.2s steps(2) infinite;
+    .rank-pts {
+      color: var(--cyan);
+      font-weight: 600;
     }
 
-    /* ================= Moldura e Cena Pixel Art ================= */
-    .scene-wrapper {
-      padding: 24px;
-      display: flex;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(25, 60, 83, 0.27), transparent 72%);
+    .rank-empty {
+      color: var(--text-dim);
+      font-size: 0.79rem;
+      padding: 0.8rem;
+      text-align: center;
+      background: var(--bg-elev);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
     }
 
-    .scene {
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      height: 360px;
-      overflow: hidden;
-      border: 3px solid #183e34;
-      background: var(--night-0);
-      box-shadow: 5px 5px 0 #020504;
-      font-family: var(--font-mono);
-      image-rendering: -moz-crisp-edges;
-      image-rendering: pixelated;
+    @media (max-width: 980px) {
+      .arcade-shell {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .scene-wall {
-      position: absolute;
-      top: 0; right: 0; bottom: 22%; left: 0;
-      background:
-        radial-gradient(ellipse 45% 55% at 50% 60%, var(--night-2), transparent 70%),
-        repeating-linear-gradient(90deg, transparent 0 calc(var(--px) * 15), var(--night-0) calc(var(--px) * 15) calc(var(--px) * 15.5)),
-        linear-gradient(var(--night-0), var(--night-1));
-    }
-
-    .scene-floor {
-      position: absolute;
-      top: 78%; right: 0; bottom: 0; left: 0;
-      background:
-        linear-gradient(var(--night-0) 0 var(--px), transparent var(--px)),
-        repeating-linear-gradient(90deg, var(--floor-a) 0 calc(var(--px) * 8), var(--floor-b) calc(var(--px) * 8) calc(var(--px) * 16)),
-        var(--floor-a);
-    }
-
-    .scene-floor::after {
-      content: "";
-      position: absolute;
-      top: 0; right: 0; bottom: 0; left: 0;
-      background: linear-gradient(transparent, var(--night-0) 85%);
-    }
-
-    .scene-stage {
-      position: absolute;
-      left: 50%;
-      bottom: 22%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    /* Racks em CSS Puro */
-    .rack-unit {
-      width: calc(var(--px) * 26);
-      height: calc(var(--px) * 36);
-      background: var(--pix-panel);
-      border: var(--px) solid var(--pix-outline);
-      box-shadow:
-        inset 0 var(--px) 0 var(--pix-frame-hi),
-        inset 0 0 0 calc(var(--px) * 2) var(--pix-frame);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      padding: calc(var(--px) * 2.2) calc(var(--px) * 2.8);
-    }
-
-    .rack-unit::before, .rack-unit::after {
-      content: "";
-      position: absolute;
-      bottom: calc(var(--px) * -2);
-      width: calc(var(--px) * 3);
-      height: calc(var(--px) * 2);
-      background: var(--pix-outline);
-    }
-    .rack-unit::before { left: var(--px); }
-    .rack-unit::after { right: var(--px); }
-
-    .blade {
-      height: calc(var(--px) * 3.8);
-      background: var(--pix-bay);
-      border-top: calc(var(--px) * 0.7) solid var(--pix-seam);
-      border-bottom: calc(var(--px) * 0.7) solid var(--pix-bay-hi);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 var(--px);
-    }
-
-    .blade-vent {
-      height: calc(var(--px) * 3.2);
-      background: repeating-linear-gradient(
-        90deg,
-        var(--pix-vent) 0 var(--px),
-        var(--pix-panel) var(--px) calc(var(--px) * 1.8)
-      );
-      border: calc(var(--px) * 0.5) solid var(--pix-seam);
-    }
-
-    .blade-lcd {
-      width: calc(var(--px) * 5.5);
-      height: calc(var(--px) * 1.8);
-      background: var(--pix-lcd);
-      box-shadow: inset 0 0 0 calc(var(--px) * 0.35) var(--pix-lcd-text);
-      animation: lcd-flicker 2.6s steps(1, end) infinite;
-    }
-
-    .blade-leds {
-      display: flex;
-      gap: var(--px);
-      align-items: center;
-    }
-
-    .led {
-      --c: var(--led-green);
-      width: var(--px);
-      height: var(--px);
-      display: inline-block;
-      background: var(--c);
-      box-shadow: 0 0 calc(var(--px) * 0.8) var(--c), 0 0 calc(var(--px) * 2.2) var(--c);
-      animation: led-blink var(--dur, 1.2s) linear var(--delay, 0s) infinite;
-    }
-    .led-g { --c: var(--led-green); }
-    .led-a { --c: var(--led-amber); animation-name: led-blink-slow; }
-    .led-b { --c: var(--led-blue); animation: led-breathe 3.2s steps(6, end) infinite; }
-    .led-r { --c: var(--led-red); animation-name: led-blink-rare; animation-duration: 4.4s; }
-
-    .rack-main { position: relative; z-index: 2; }
-    .rack-halo {
-      position: absolute;
-      top: -35%; right: -80%; bottom: -35%; left: -80%;
-      background: radial-gradient(ellipse at 50% 50%, var(--glow-green), var(--glow-blue) 35%, transparent 65%);
-      animation: halo-pulse 4s steps(8, end) infinite;
-      pointer-events: none;
-    }
-
-    .rack-reflection {
-      position: absolute;
-      top: 100%; left: 0;
-      transform: scaleY(-1);
-      opacity: 0.14;
-      pointer-events: none;
-      max-height: calc(var(--px) * 10);
-      overflow: hidden;
-    }
-
-    .rack-back {
-      position: absolute;
-      bottom: calc(var(--px) * 3);
-      --px: 3.5px;
-      filter: brightness(0.35) saturate(0.6);
-      z-index: 0;
-    }
-    .rack-back-left { right: calc(100% + var(--px) * 8); }
-    .rack-back-right { left: calc(100% + var(--px) * 8); }
-
-    /* ================= Técnico de TI (18x25) ================= */
-    .pixel-grid {
-      display: grid;
-      grid-template-columns: repeat(18, var(--px));
-      grid-template-rows: repeat(25, var(--px));
-      width: calc(var(--px) * 18);
-      height: calc(var(--px) * 25);
-    }
-    .pixel-grid > div {
-      width: var(--px);
-      height: var(--px);
-    }
-
-    .tech {
-      position: absolute;
-      z-index: 3;
-      bottom: 0;
-      left: calc(100% - var(--px) * 4);
-      animation: tech-move var(--tech-cycle) linear infinite;
-      will-change: transform;
-    }
-
-    .tech-body {
-      display: grid;
-      animation: tech-face var(--tech-cycle) steps(1, end) infinite;
-    }
-    .tech-walk, .tech-work {
-      grid-area: 1 / 1;
-      display: grid;
-      align-items: end;
-    }
-    .tech-frame { grid-area: 1 / 1; }
-    .tech-walk { animation: tech-walk-vis var(--tech-cycle) steps(1, end) infinite; }
-    .tech-work { opacity: 0; animation: tech-work-vis var(--tech-cycle) steps(1, end) infinite; }
-    .tech-walk-a, .tech-work-a { animation: frame-a 0.5s steps(1, end) infinite; }
-    .tech-walk-b, .tech-work-b { animation: frame-b 0.5s steps(1, end) infinite; }
-    .tech-work-a, .tech-work-b { animation-duration: 0.9s; }
-
-    .tp-K { background: var(--tech-outline); }
-    .tp-C { background: var(--tech-cap); }
-    .tp-H { background: var(--tech-hair); }
-    .tp-k { background: var(--tech-skin); }
-    .tp-n { background: var(--tech-skin-shade); }
-    .tp-U { background: var(--tech-shirt); }
-    .tp-u { background: var(--tech-shirt-shade); }
-    .tp-L, .tp-Y { background: var(--tech-lanyard); }
-    .tp-I { background: var(--tech-badge); }
-    .tp-T { background: var(--tech-pants); }
-    .tp-t { background: var(--tech-pants-shade); }
-    .tp-O { background: var(--tech-shoes); }
-    .tp-R { background: var(--tech-box); }
-    .tp-W { background: var(--tech-metal); }
-    .tp-Z {
-      position: relative; z-index: 1;
-      background: var(--tech-spark);
-      box-shadow: 0 0 var(--px) var(--tech-spark), 0 0 calc(var(--px) * 3) var(--led-blue);
-    }
-
-    /* Poeira */
-    .dust {
-      position: absolute;
-      z-index: 3;
-      width: calc(var(--px) * 0.5);
-      height: calc(var(--px) * 0.5);
-      background: var(--glow-green);
-      box-shadow: 0 0 var(--px) var(--glow-green);
-      left: var(--x, 45%);
-      top: var(--y, 40%);
-      animation: dust-drift 10s linear var(--d, 0s) infinite;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* HUD interno da cena */
-    .hud {
-      position: absolute;
-      z-index: 5;
-      left: 16px;
-      right: 16px;
-      color: #8b9bb0;
-      pointer-events: none;
-    }
-    .hud-top { top: 14px; }
-    .hud-bottom { bottom: 10px; }
-    .hud-title {
-      margin: 0 0 4px;
-      font-family: var(--font-pixel);
-      font-size: 13px;
-      font-weight: 400;
-      color: #d8e6ec;
-      letter-spacing: 0.08em;
-      text-shadow: 0 0 10px var(--glow-green);
-    }
-    .hud-line {
-      margin: 0;
-      font-size: 17px;
-      letter-spacing: 0.05em;
-      line-height: 1.2;
-    }
-    .hud-dim { opacity: 0.75; font-size: 15px; }
-    .hud-status { display: inline-grid; }
-    .hud-status > * { grid-area: 1 / 1; }
-    .hud-ok {
-      color: var(--led-green);
-      text-shadow: 0 0 8px var(--led-green);
-      animation: tech-hide var(--tech-cycle) steps(1, end) infinite;
-    }
-    .hud-maint {
-      opacity: 0;
-      color: var(--led-amber);
-      text-shadow: 0 0 8px var(--led-amber);
-      animation: tech-work-vis var(--tech-cycle) steps(1, end) infinite;
-    }
-    .hud-cursor {
-      display: inline-block;
-      width: 8px; height: 13px;
-      margin-left: 5px; vertical-align: -1px;
-      background: var(--led-green);
-      animation: cursor-blink 1s steps(1, end) infinite;
-    }
-
-    .scene-scanlines {
-      position: absolute; top: 0; right: 0; bottom: 0; left: 0;
-      z-index: 6; pointer-events: none;
-      background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 3px);
-    }
-    .scene-vignette {
-      position: absolute; top: 0; right: 0; bottom: 0; left: 0;
-      z-index: 7; pointer-events: none;
-      background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
-    }
-
-    /* ================= Legenda e Terminal Sincronizados ================= */
-    .content { padding: 8px 24px 28px; text-align: center; }
-    .status-label { margin-bottom: 12px; color: var(--cyan); font-size: 0.7rem; letter-spacing: 2px; }
-    .content h1 {
-      max-width: 720px; margin: 0 auto; color: var(--text);
-      font-size: clamp(1.2rem, 4.2vw, 2.1rem); line-height: 1.35; letter-spacing: -0.5px;
-    }
-    .content h1 span { color: var(--neon); }
-    .subtitle { margin-top: 12px; color: #718d84; font-size: 0.82rem; line-height: 1.4; }
-
-    .status-terminal {
-      max-width: 540px; margin: 20px auto 0; padding: 12px 14px;
-      text-align: left; border: 1px solid rgba(57, 255, 156, 0.16);
-      background: rgba(0, 0, 0, 0.22); color: #72978b;
-      font-size: 0.74rem; line-height: 1.85;
-      overflow-x: auto;
-    }
-    .status-terminal > div { white-space: nowrap; }
-    .status-terminal strong { color: var(--neon); font-weight: normal; }
-
-    .sync-state { display: inline-grid; vertical-align: bottom; text-align: left; }
-    .sync-state > * { grid-area: 1 / 1; }
-    .state-idle { animation: tech-hide var(--tech-cycle) steps(1, end) infinite; }
-    .state-work {
-      opacity: 0;
-      color: var(--led-amber) !important;
-      text-shadow: 0 0 6px rgba(245, 166, 35, 0.35);
-      animation: tech-work-vis var(--tech-cycle) steps(1, end) infinite;
-    }
-
-    .cursor {
-      display: inline-block; width: 6px; height: 10px; margin-left: 4px;
-      vertical-align: middle; background: var(--neon);
-      animation: cursor-blink 0.8s steps(1) infinite;
-    }
-
-    .back {
-      display: inline-block; margin-top: 22px; padding: 10px 16px;
-      border: 1px solid rgba(57, 255, 156, 0.35); background: rgba(57, 255, 156, 0.04);
-      color: var(--neon); text-decoration: none; font-size: 0.72rem; letter-spacing: 1px;
-      transition: all 0.2s ease;
-    }
-    .back:hover {
-      border-color: var(--neon); background: rgba(57, 255, 156, 0.12);
-      box-shadow: 0 0 12px rgba(57, 255, 156, 0.18);
-    }
-
-    /* ================= Animações ================= */
-    @keyframes status-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
-    @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes halo-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
-    @keyframes led-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-    @keyframes lcd-flicker { 0%, 70%, 75%, 100% { opacity: 1; } 71%, 74% { opacity: 0.2; } }
-    @keyframes led-blink {
-      0%, 38%, 53%, 70% { background: var(--c); box-shadow: 0 0 calc(var(--px) * 0.8) var(--c); }
-      39%, 52%, 71%, 100% { background: var(--led-off); box-shadow: none; }
-    }
-    @keyframes led-blink-slow {
-      0%, 60% { background: var(--c); box-shadow: 0 0 calc(var(--px) * 0.8) var(--c); }
-      61%, 100% { background: var(--led-off); box-shadow: none; }
-    }
-    @keyframes led-blink-rare {
-      0%, 88%, 94%, 96% { background: var(--led-off); box-shadow: none; }
-      89%, 93%, 97%, 100% { background: var(--c); box-shadow: 0 0 var(--px) var(--c); }
-    }
-    @keyframes dust-drift {
-      0% { transform: translate(0, 0); opacity: 0; }
-      20% { opacity: 0.9; }
-      80% { opacity: 0.5; }
-      100% { transform: translate(20px, -45px); opacity: 0; }
-    }
-    @keyframes tech-move {
-      0% { transform: translateX(calc(var(--px) * 42)); }
-      18.75%, 50% { transform: translateX(0); }
-      68.75%, 100% { transform: translateX(calc(var(--px) * 42)); }
-    }
-    @keyframes tech-face {
-      0% { transform: scaleX(-1); }
-      50%, 100% { transform: scaleX(1); }
-    }
-    @keyframes tech-walk-vis {
-      0% { opacity: 1; }
-      18.75% { opacity: 0; }
-      50% { opacity: 1; }
-      68.75%, 100% { opacity: 0; }
-    }
-    @keyframes tech-work-vis {
-      0% { opacity: 0; }
-      18.75% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    @keyframes tech-hide {
-      0% { opacity: 1; }
-      18.75% { opacity: 0; }
-      50%, 100% { opacity: 1; }
-    }
-    @keyframes frame-a { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes frame-b { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
-
-    /* ================= Adaptação Mobile (Tablets e Celulares) ================= */
-    @media (max-width: 720px) {
-      :root { --px: 4.5px; }
-      body { padding: 10px; }
-      .scene-wrapper { padding: 12px; }
-      .scene { height: 270px; }
-      .rack-back { --px: 2.8px; }
-      .rack-back-left { right: calc(100% + var(--px) * 5); }
-      .rack-back-right { left: calc(100% + var(--px) * 5); }
-      .tech { left: calc(100% - var(--px) * 5); }
-      .hud { left: 10px; right: 10px; }
-      .hud-top { top: 10px; }
-      .hud-bottom { bottom: 6px; }
-      .hud-title { font-size: 10px; margin-bottom: 2px; }
-      .hud-line { font-size: 14px; }
-      .hud-dim { font-size: 12px; }
-      .topbar { font-size: 0.62rem; padding: 8px 12px; }
-      .content { padding: 6px 14px 22px; }
-      .status-terminal { font-size: 0.68rem; padding: 10px 12px; }
-    }
-
-    @media (max-width: 420px) {
-      :root { --px: 3.8px; }
-      .scene { height: 235px; }
-      .rack-back { display: none; } /* Em telas muito estreitas, foca no rack principal e no técnico */
-      .tech { left: calc(100% - var(--px) * 4); }
-      .content h1 { font-size: 1.15rem; }
-      .subtitle { font-size: 0.75rem; }
-      .status-terminal { font-size: 0.63rem; padding: 8px 10px; }
-      .back { width: 100%; text-align: center; }
+    @media (max-width: 600px) {
+      .game-tabs {
+        grid-template-columns: 1fr;
+      }
+      .hud-title {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header class="topbar">
-      <span>S21+ HOME SERVER</span>
-      <span class="online"><span class="dot"></span>SERVER ONLINE</span>
-    </header>
+  <div class="xmas-strip" aria-hidden="true"></div>
 
-    <section class="scene-wrapper">
-      <div class="scene" role="img" aria-label="Servidor em pixel art com técnico de TI fazendo manutenção">
-        <div class="scene-wall"></div>
-        <div class="scene-floor"></div>
+  <div class="hud-wrap">
+    <nav class="hud-bar" aria-label="Navegação do Arcade">
+      <div class="hud-left">
+        <a href="index.html" class="back-btn">← Início</a>
+        <span class="hud-title">S21+ ARCADE</span>
+      </div>
+      <div class="hud-right">
+        <button type="button" class="hud-pill" id="sound-toggle" aria-pressed="true">som: on</button>
+        <button type="button" class="hud-pill" id="natal-toggle" aria-pressed="true">natal: on</button>
+        <span class="hud-pill" id="hud-user-pill">visitante</span>
+      </div>
+    </nav>
+  </div>
 
-        <div class="scene-stage">
-          <!-- Rack Esquerdo (Fundo) -->
-          <div class="rack-back rack-back-left">
-            <div class="rack-unit">
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:0.4s"></i><i class="led led-a" style="--delay:1.1s"></i></div><div class="blade-lcd"></div></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:1.7s"></i><i class="led led-b"></i></div></div>
-              <div class="blade"><div class="blade-lcd"></div><div class="blade-leds"><i class="led led-g" style="--delay:0.2s"></i><i class="led led-a" style="--delay:2.1s"></i><i class="led led-r"></i></div></div>
-              <div class="blade-vent"></div>
-              <div class="blade-vent"></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:0.9s"></i><i class="led led-g" style="--delay:1.5s"></i><i class="led led-b"></i></div></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-a" style="--delay:0.7s"></i><i class="led led-g" style="--delay:2.4s"></i></div></div>
-            </div>
+  <main class="arcade-shell">
+    <!-- Coluna do Fliperama -->
+    <section class="panel" aria-label="Área de jogos">
+      <div class="game-tabs" role="tablist" aria-label="Escolha um jogo">
+        <button type="button" class="game-tab active" data-game="snake" role="tab" aria-selected="true">
+          <span class="game-tab-tag">Clássico Neon</span>
+          <span class="game-tab-name">Cyber Snake</span>
+        </button>
+        <button type="button" class="game-tab" data-game="invaders" role="tab" aria-selected="false">
+          <span class="game-tab-tag">Arcade Shooter</span>
+          <span class="game-tab-name">Packet Invaders</span>
+        </button>
+        <button type="button" class="game-tab" data-game="raycaster" role="tab" aria-selected="false">
+          <span class="game-tab-tag">Motor DDA 3D</span>
+          <span class="game-tab-name">Demo Raycaster 3D</span>
+        </button>
+      </div>
+
+      <div class="match-bar">
+        <div class="match-stats">
+          <div class="stat-item">
+            <span>Pontos</span>
+            <strong id="stat-score">0</strong>
           </div>
-
-          <!-- Rack Direito (Fundo) -->
-          <div class="rack-back rack-back-right">
-            <div class="rack-unit">
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:1.2s"></i><i class="led led-a" style="--delay:0.3s"></i></div><div class="blade-lcd"></div></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:2.2s"></i><i class="led led-b"></i></div></div>
-              <div class="blade"><div class="blade-lcd"></div><div class="blade-leds"><i class="led led-g" style="--delay:1.1s"></i><i class="led led-g" style="--delay:0.5s"></i><i class="led led-r"></i></div></div>
-              <div class="blade-vent"></div>
-              <div class="blade-vent"></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:0.1s"></i><i class="led led-a" style="--delay:1.8s"></i><i class="led led-b"></i></div></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:1.4s"></i><i class="led led-g" style="--delay:0.6s"></i></div></div>
-            </div>
+          <div class="stat-item">
+            <span>Seu Recorde</span>
+            <strong class="gold" id="stat-best">0</strong>
           </div>
-
-          <!-- Rack Principal + Reflexo -->
-          <div class="rack-main">
-            <div class="rack-halo"></div>
-            <div class="rack-unit">
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:0.2s"></i><i class="led led-a" style="--delay:0.8s"></i></div><div class="blade-lcd"></div></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:1.1s"></i><i class="led led-a" style="--delay:1.9s"></i><i class="led led-g" style="--delay:0.5s"></i><i class="led led-b"></i></div></div>
-              <div class="blade"><div class="blade-lcd"></div><div class="blade-leds"><i class="led led-g" style="--delay:0.3s"></i><i class="led led-a" style="--delay:1.4s"></i><i class="led led-g" style="--delay:2.1s"></i><i class="led led-r"></i></div></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:1.6s"></i><i class="led led-a" style="--delay:0.4s"></i></div></div>
-              <div class="blade-vent"></div>
-              <div class="blade-vent"></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:0.7s"></i><i class="led led-a" style="--delay:2.3s"></i><i class="led led-g" style="--delay:1.2s"></i><i class="led led-b"></i></div></div>
-              <div class="blade"><div class="blade-leds"><i class="led led-g" style="--delay:1.8s"></i><i class="led led-a" style="--delay:0.9s"></i></div><div class="blade-lcd"></div></div>
-            </div>
-
-            <div class="rack-reflection" aria-hidden="true">
-              <div class="rack-unit">
-                <div class="blade"><div class="blade-leds"><i class="led led-g"></i><i class="led led-a"></i></div><div class="blade-lcd"></div></div>
-                <div class="blade"><div class="blade-leds"><i class="led led-g"></i><i class="led led-b"></i></div></div>
-                <div class="blade"><div class="blade-lcd"></div><div class="blade-leds"><i class="led led-g"></i><i class="led led-r"></i></div></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Técnico de TI (4 Quadros 18x25 em HTML Puro) -->
-          <div class="tech" aria-hidden="true">
-            <div class="tech-body">
-              <div class="tech-walk">
-                <div class="pixel-grid tech-frame tech-walk-a">
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-n"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-I"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-Y"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                </div>
-                <div class="pixel-grid tech-frame tech-walk-b">
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-n"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-I"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-Y"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div>
-                  <div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div>
-                  <div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div>
-                </div>
-              </div>
-              <div class="tech-work">
-                <div class="pixel-grid tech-frame tech-work-a">
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-n"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-I"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-W"></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-W"></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-R"></div><div class="tp-Y"></div><div class="tp-R"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                </div>
-                <div class="pixel-grid tech-frame tech-work-b">
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-C"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-H"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-n"></div><div class="tp-n"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-W"></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-L"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-k"></div><div class="tp-k"></div><div class="tp-Z"></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-I"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-W"></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-u"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div class="tp-K"></div><div class="tp-k"></div><div class="tp-K"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-U"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
-                  <div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-T"></div><div class="tp-T"></div><div class="tp-t"></div><div class="tp-T"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-R"></div><div class="tp-Y"></div><div class="tp-R"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-R"></div><div class="tp-R"></div><div class="tp-R"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-O"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                  <div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div class="tp-K"></div><div></div><div></div><div></div><div></div><div class="tp-K"></div>
-                </div>
-              </div>
-            </div>
+          <div class="stat-item">
+            <span id="stat-extra-label">Velocidade</span>
+            <strong class="mint" id="stat-extra">1x</strong>
           </div>
         </div>
+        <div class="match-actions">
+          <button type="button" class="btn-sm" id="btn-pause">Pausar</button>
+          <button type="button" class="btn-sm" id="btn-restart">Reiniciar</button>
+        </div>
+      </div>
 
-        <!-- Poeira na luz dos LEDs -->
-        <span class="dust" style="--d:-1s;--x:38%;--y:32%"></span>
-        <span class="dust" style="--d:-3s;--x:52%;--y:50%"></span>
-        <span class="dust" style="--d:-5s;--x:44%;--y:65%"></span>
-        <span class="dust" style="--d:-7s;--x:58%;--y:40%"></span>
-        <span class="dust" style="--d:-2s;--x:48%;--y:58%"></span>
-        <span class="dust" style="--d:-6s;--x:60%;--y:34%"></span>
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="arcade-canvas" width="720" height="450"></canvas>
 
-        <div class="hud hud-top">
-          <div class="hud-title">SRV-S21+</div>
-          <p class="hud-line">
-            STATUS: <span class="hud-status"><span class="hud-ok">ONLINE</span><span class="hud-maint">MANUTENÇÃO</span></span><span class="hud-cursor"></span>
+        <div class="stage-overlay" id="stage-overlay">
+          <span class="ov-kicker" id="ov-kicker">CYBER SNAKE • OVERCLOCK</span>
+          <h1 class="ov-title" id="ov-title">Pronto para jogar?</h1>
+          <p class="ov-desc" id="ov-desc">
+            Colete pacotes de dados ciano e bônus de overclock sem bater nas bordas ou no próprio rastro.
+          </p>
+          <p class="ov-score-msg" id="ov-score-msg"></p>
+          <button type="button" class="btn-play" id="btn-start">▶ Iniciar Partida</button>
+        </div>
+      </div>
+
+      <div class="controls-hint">
+        <span id="controls-text">Teclado: Setas ou WASD • Espaço pausa • Celular: deslize na tela ou use os botões</span>
+        <span>60 FPS • Canvas nativo</span>
+      </div>
+
+      <!-- Controles táteis dinâmicos para celular -->
+      <div class="touch-controls" id="touch-controls" aria-label="Controles táteis"></div>
+    </section>
+
+    <!-- Coluna lateral: Conta do Site + Ranking Global -->
+    <aside class="sidebar">
+      <!-- Conta Unificada -->
+      <section class="panel" aria-labelledby="auth-heading">
+        <span class="card-kicker">Identidade do Homelab</span>
+        <h2 class="card-title" id="auth-heading">Conta do Jogador</h2>
+        <p class="card-sub">
+          Crie seu nick uma única vez: ele salva seu ranking aqui e faz o <strong>s21-bot</strong> no Diário saber seu nome.
+        </p>
+
+        <div class="auth-guest" id="auth-guest">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Entrar</button>
+            <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Criar conta</button>
+          </div>
+
+          <form class="auth-form" id="auth-form" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="input-nick">
+                <span>Nick</span>
+                <span>3 a 15 chars</span>
+              </label>
+              <input
+                type="text"
+                id="input-nick"
+                maxlength="15"
+                minlength="3"
+                placeholder="ex: CyberEdu_21"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="input-pass">
+                <span>Senha</span>
+                <span>4 a 8 chars</span>
+              </label>
+              <input
+                type="password"
+                id="input-pass"
+                maxlength="8"
+                minlength="4"
+                placeholder="máx. 8 caracteres"
+                required
+              />
+            </div>
+
+            <div class="auth-msg" id="auth-msg" role="status"></div>
+            <button type="submit" class="btn-submit" id="auth-submit">Entrar na conta</button>
+          </form>
+        </div>
+
+        <div class="profile-box hidden" id="auth-profile">
+          <div class="profile-top">
+            <span class="profile-nick" id="profile-nick">@jogador</span>
+            <button type="button" class="btn-sm" id="btn-logout">Sair</button>
+          </div>
+          <p class="profile-note">
+            Sessão ativa em todo o site. Suas novas pontuações entram no ranking global e o <strong>s21-bot</strong> no Diário já reconhece você pelo nome.
           </p>
         </div>
-        <div class="hud hud-bottom">
-          <p class="hud-line hud-dim"><span id="live-clock">ONLINE 24/7</span> · S21+ · TERMUX</p>
+      </section>
+
+      <!-- Ranking Global -->
+      <section class="panel" aria-labelledby="rank-heading">
+        <div class="rank-head">
+          <div>
+            <span class="card-kicker">Placar do Servidor S21+</span>
+            <h2 class="card-title" id="rank-heading">Ranking Global</h2>
+          </div>
+          <button type="button" class="btn-sm" id="btn-refresh-rank">Atualizar</button>
         </div>
 
-        <div class="scene-scanlines"></div>
-        <div class="scene-vignette"></div>
-      </div>
-    </section>
-
-    <section class="content">
-      <div class="status-label">// DEVELOPMENT MODE</div>
-      <h1>
-        Esta página ainda não está pronta,<br>o desenvolvedor está
-        <span class="sync-state">
-          <span class="state-idle">dormindo.</span>
-          <span class="state-work">no rack.</span>
-        </span>
-      </h1>
-      <p class="subtitle">Enquanto isso, o S21 Home Server continua trabalhando.</p>
-
-      <div class="status-terminal">
-        <div><strong>&gt;</strong> nginx ............. online</div>
-        <div><strong>&gt;</strong> home server ....... online</div>
-        <div><strong>&gt;</strong> gato .............. dormindo</div>
-        <div>
-          <strong>&gt;</strong> desenvolvedor .....
-          <span class="sync-state">
-            <span class="state-idle">ausente</span>
-            <span class="state-work">em manutenção</span>
-          </span><span class="cursor"></span>
+        <div class="rank-tabs" role="tablist" aria-label="Filtrar ranking por jogo">
+          <button type="button" class="rank-tab active" data-rank="snake">Snake</button>
+          <button type="button" class="rank-tab" data-rank="invaders">Invaders</button>
+          <button type="button" class="rank-tab" data-rank="raycaster">Raycaster 3D</button>
         </div>
-      </div>
 
-      <a href="index.html" class="back">&lt; VOLTAR AO SITE</a>
-    </section>
+        <ol class="rank-list" id="rank-list">
+          <li class="rank-empty">Carregando ranking...</li>
+        </ol>
+      </section>
+    </aside>
   </main>
-  <script src="maintenance.js" defer></script>
+
+  <script src="jogo.js"></script>
 </body>
 </html>
