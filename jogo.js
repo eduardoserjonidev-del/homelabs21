@@ -17,13 +17,13 @@
       curiosityBadge: 'Targeting & AOE', curiosity: 'Torres calculam distância euclidiana por frame para priorizar o inimigo mais avançado na trilha (First-Target), reduzindo desperdício de dano em ondas densas.' },
     { id: 'survivor', name: 'Kernel Survivor', genre: 'Roguelike', cat: 'acao', ready: true,
       curiosityBadge: 'Steering + Câmera', curiosity: 'O mundo de 1600×1200 é projetado por uma câmera suave com interpolação linear (lerp) e gemas de XP usam atração magnética vetorial quando você se aproxima.' },
-    { id: 'snake', name: 'Cyber Snake', genre: 'Clássico', cat: 'reflexo', ready: false,
+    { id: 'snake', name: 'Cyber Snake', genre: 'Clássico', cat: 'reflexo', ready: true,
       curiosityBadge: 'Fila de Inputs', curiosity: 'Usa uma fila de até 2 direções (input buffer) para que virar rápido em duas teclas seguidas nunca cause auto-colisão acidental.' },
-    { id: 'invaders', name: 'Packet Invaders', genre: 'Shooter', cat: 'acao', ready: false,
+    { id: 'invaders', name: 'Packet Invaders', genre: 'Shooter', cat: 'acao', ready: true,
       curiosityBadge: 'Formação Dinâmica', curiosity: 'A velocidade dos invasores escala inversamente à quantidade restante — replicando o comportamento clássico do hardware arcade original de 1978.' },
-    { id: 'raycaster', name: 'Demo Raycaster 3D', genre: 'FPS 3D', cat: 'reflexo', ready: false,
+    { id: 'raycaster', name: 'Demo Raycaster 3D', genre: 'FPS 3D', cat: 'reflexo', ready: true,
       curiosityBadge: 'DDA + Z-Buffer', curiosity: 'Um raio por faixa vertical percorre a matriz 2D usando o algoritmo DDA (Digital Differential Analyzer) e grava a profundidade no Z-Buffer para esconder drones atrás das paredes.' },
-    { id: 'tetris', name: 'Stack Overflow', genre: 'Puzzle', cat: 'puzzle', ready: false,
+    { id: 'tetris', name: 'Stack Overflow', genre: 'Puzzle', cat: 'puzzle', ready: true,
       curiosityBadge: 'SRS Wall Kick', curiosity: 'Rotações perto da borda aplicam deslocamentos de compensação (wall kicks) e a peça fantasma projeta a colisão futura instantaneamente.' },
     { id: 'breaker', name: 'Firewall Breaker', genre: 'Breakout', cat: 'acao', ready: false,
       curiosityBadge: 'Reflexão Angular', curiosity: 'O ângulo de rebote muda conforme o ponto exato onde a bola toca a barra, permitindo mira precisa nas laterais da tela.' },
@@ -692,7 +692,7 @@
       btn.className = `game-card ${g.ready ? '' : 'soon'} ${Host.meta?.id === g.id ? 'active' : ''}`.trim();
 
       const top = document.createElement('div'); top.className = 'gc-top';
-      const genre = document.createElement('span'); genre.className = 'gc-genre'; genre.textContent = g.genre;
+      const genre = document.createElement('span'); genre.className = 'gc-genre'; genre.textContent = g.ready ? g.genre : `${g.genre} • em breve`;
       const dot = document.createElement('i'); dot.className = 'gc-dot'; dot.title = g.ready ? 'Disponível' : 'Próximo lote';
       top.append(genre, dot);
 

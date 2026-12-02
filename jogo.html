@@ -457,6 +457,7 @@
               </div>
               <div class="auth-msg" id="auth-msg" role="status"></div>
               <button type="submit" class="btn-submit" id="auth-submit">Entrar na conta</button>
+              <button type="button" class="btn-sm" id="btn-open-recover">Esqueci a senha / Recuperar</button>
             </form>
           </div>
 
@@ -477,6 +478,7 @@
             </div>
             <button type="button" class="btn-sm" id="btn-refresh-rank">Atualizar</button>
           </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px"><button type="button" class="btn-sm active" id="rank-mode-game">Jogo Atual</button><button type="button" class="btn-sm" id="rank-mode-geral">Ranking Geral</button></div><div id="rank-my-pos" style="font:600 12px var(--mono);color:var(--mint);margin-bottom:8px"></div>
           <ol class="rank-list" id="rank-list">
             <li class="rank-empty">Carregando ranking...</li>
           </ol>
@@ -486,5 +488,6 @@
   </main>
 
   <script src="jogo.js"></script>
+  <script src="auth-global.js"></script>
 </body>
 </html>
