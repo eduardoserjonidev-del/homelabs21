@@ -51,17 +51,17 @@
       curiosityBadge: 'Parallax + Coyote', curiosity: 'Camadas de cidade em velocidades diferentes criam profundidade 2.5D enquanto o Coyote Time dá uma fração de segundo extra para pular com precisão.' },
     { id: 'boss', name: 'Core Boss Rush', genre: 'Bullet Hell', cat: 'acao', ready: true,
       curiosityBadge: 'i-Frames & Padrões', curiosity: 'O dash concede milissegundos de invulnerabilidade (i-frames) e a hitbox real do núcleo tem apenas 5px para desvios cirúrgicos entre projéteis.' },
-    { id: 'router', name: 'Packet Router', genre: 'Logística', cat: 'puzzle', ready: false,
+    { id: 'router', name: 'Packet Router', genre: 'Logística', cat: 'puzzle', ready: true,
       curiosityBadge: 'BFS em Grafos', curiosity: 'A cada giro de peça, uma busca em largura (BFS) verifica em menos de 1ms quais trilhas estão energizadas a partir da fonte.' },
-    { id: 'debris', name: 'Bit Debris', genre: 'Asteroids', cat: 'acao', ready: false,
+    { id: 'debris', name: 'Bit Debris', genre: 'Asteroids', cat: 'acao', ready: true,
       curiosityBadge: 'Inércia & Wrap', curiosity: 'A nave conserva momento vetorial no espaço sem atrito e faz wrap-around toroidal ao cruzar qualquer borda da tela.' },
-    { id: 'hockey', name: 'Cyber Air Hockey', genre: 'Esporte', cat: 'reflexo', ready: false,
+    { id: 'hockey', name: 'Cyber Air Hockey', genre: 'Esporte', cat: 'reflexo', ready: true,
       curiosityBadge: 'Colisão Elástica', curiosity: 'O disco soma parte da velocidade do taco ao vetor de impacto, permitindo tacadas anguladas e rebotes realistas nas tabelas.' },
-    { id: 'g2048', name: '2048 Overclock', genre: 'Numérico', cat: 'puzzle', ready: false,
+    { id: 'g2048', name: '2048 Overclock', genre: 'Numérico', cat: 'puzzle', ready: true,
       curiosityBadge: 'Potências de 2', curiosity: 'Cada bloco representa memória em potência binária (2¹ até 2¹¹), com interpolação suave de posição para feedback visual imediato.' },
-    { id: 'flappy', name: 'Flappy Packet', genre: 'Reflexo', cat: 'reflexo', ready: false,
+    { id: 'flappy', name: 'Flappy Packet', genre: 'Reflexo', cat: 'reflexo', ready: true,
       curiosityBadge: 'Integração Euler', curiosity: 'Aceleração constante somada a impulsos discretos cria uma curva parabólica previsível e viciante a 60 quadros por segundo.' },
-    { id: 'sweeper', name: 'Bug Sweeper', genre: 'Estratégia', cat: 'estrategia', ready: false,
+    { id: 'sweeper', name: 'Bug Sweeper', genre: 'Estratégia', cat: 'estrategia', ready: true,
       curiosityBadge: 'Flood Fill', curiosity: 'O primeiro clique sempre é seguro (geração adiada) e células vazias disparam flood-fill recursivo para abrir áreas limpas.' }
   ];
 
